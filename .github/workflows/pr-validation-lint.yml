@@ -1,5 +1,5 @@
 # Code validation job, executed on pull request
-# Runs linting and formatting tests
+# Runs linting, formatting and type checks
 
 name: PR Formatting
 
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Use Node.js LTS
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: lts/*
           cache: 'npm'
@@ -24,3 +24,5 @@ jobs:
         run: npm run lint
       - name: Format
         run: npm run format:check
+      - name: Type check
+        run: npm run typecheck
